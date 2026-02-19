@@ -1,0 +1,20 @@
+[package]
+name = "users"
+version = "0.8.6"
+edition = "2024"
+
+[dependencies]
+actix-web = "4"
+sqlx = { version = "0.8.6", features = [
+    "runtime-tokio",      # рантайм Tokio
+    "tls-native-tls",     # TLS (опционально, если нужно)
+    "mysql",              # поддержка MySQL
+    "chrono",             # для работы с датами
+    "uuid"                # если используете UUID
+]}
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+dotenv = "0.15"
+env_logger = "0.11.9"
+serde = { version = "1", features = ["derive"] }
+validator = { version = "0.20", features = ["derive"] }  # для валидации
+thiserror = "2.0.18"   # для удобных ошибок
